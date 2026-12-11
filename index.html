@@ -15,6 +15,7 @@
 <li><a href="#1-markdown-basics">Markdown basics</a></li>
 <li><a href="#2-code-and-functions">Code and functions</a></li>
 <li><a href="#3-mermaid-diagrams">Mermaid diagrams</a></li>
+<li><a href="#building-complex-mermaid-graphs">Building complex Mermaid graphs</a></li>
 <li><a href="#4-practice">Practice</a></li>
 </ul>
 <h2 id="1-markdown-basics">1. Markdown basics</h2>
@@ -197,6 +198,116 @@ sequenceDiagram
 <li><strong>A label contains punctuation and fails to parse.</strong> Try quoting the label, as in <code>A[&quot;Read README.md (first draft)&quot;]</code>.</li>
 <li><strong>You want to show the literal backticks.</strong> Wrap the example in a fence with four backticks so it can contain a three-backtick fence.</li>
 </ul>
+<h2 id="building-complex-mermaid-graphs">Building complex Mermaid graphs</h2>
+<p>Let's map what happens after someone uploads a photo. The upload service checks the file, a queue holds valid jobs, and a worker creates thumbnails. We'll build the diagram in three passes.</p>
+<h3 id="start-with-the-main-path">Start with the main path</h3>
+<p>Write down the steps for a successful upload. Use short, descriptive IDs such as <code>Validate</code> and <code>Resize</code>. The labels inside brackets can be more descriptive.</p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+flowchart TD
+    Upload[Upload a photo] --&gt; Validate[Check the file]
+    Validate --&gt; Queue[Thumbnail queue]
+    Queue --&gt; Resize[Create thumbnail]
+    Resize --&gt; Store[Save thumbnail]
+```
+</code></pre>
+</div>
+<h3 id="add-decisions-and-group-related-steps">Add decisions and group related steps</h3>
+<p>In the full example below, look for three changes.</p>
+<ol>
+<li><strong>Show what can go wrong.</strong> Use braces for a decision and label each outgoing arrow. An unsupported file ends at an error message. A temporary resize failure goes back to the queue.</li>
+<li><strong>Group steps by who handles them.</strong> Wrap related nodes in <code>subgraph ID [Visible name]</code> and <code>end</code>. Define the nodes inside their groups, then connect groups by drawing arrows between node IDs.</li>
+<li><strong>Give dashed arrows a meaning.</strong> Use <code>Resize -.-&gt; Queue</code> for the retry. A solid arrow shows a normal handoff in this example. A dashed arrow labeled “Retry” is easy to spot when tracing a failure.</li>
+</ol>
+<p><strong>Copy the complete Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+flowchart TD
+    accTitle: Photo upload and thumbnail processing
+    accDescr: The upload service checks each photo. Valid files go to a queue for resizing. Temporary failures return to the queue.
+
+    subgraph Intake [Upload service]
+        Upload[Upload a photo] --&gt; Validate{Supported file?}
+        Validate --&gt;|No| Reject[Show file error]
+    end
+
+    Queue[(Thumbnail queue)]
+
+    subgraph Worker [Thumbnail worker]
+        Resize[Create thumbnail] --&gt;|Success| Store[Save thumbnail]
+    end
+
+    Validate --&gt;|Yes| Queue
+    Queue --&gt; Resize
+    Resize -. Retry .-&gt; Queue
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">flowchart TD
+    accTitle: Photo upload and thumbnail processing
+    accDescr: The upload service checks each photo. Valid files go to a queue for resizing. Temporary failures return to the queue.
+
+    subgraph Intake [Upload service]
+        Upload[Upload a photo] --&gt; Validate{Supported file?}
+        Validate --&gt;|No| Reject[Show file error]
+    end
+
+    Queue[(Thumbnail queue)]
+
+    subgraph Worker [Thumbnail worker]
+        Resize[Create thumbnail] --&gt;|Success| Store[Save thumbnail]
+    end
+
+    Validate --&gt;|Yes| Queue
+    Queue --&gt; Resize
+    Resize -. Retry .-&gt; Queue
+</pre>
+<p><code>accTitle</code> and <code>accDescr</code> give the rendered diagram an accessible title and description. <a href="https://mermaid.js.org/config/accessibility.html">Mermaid accessibility syntax</a></p>
+<h3 id="make-the-layout-easier-to-follow">Make the layout easier to follow</h3>
+<ul>
+<li><strong>Pick a reading direction.</strong> Start with <code>TD</code> for a tall diagram. Try <code>LR</code> when you have room to read it left to right.</li>
+<li><strong>Preview after adding each branch.</strong> Follow each path from the starting node. Check where it ends or where it returns.</li>
+<li><strong>Check cross-group arrows first when a group changes direction.</strong> If a node inside a subgraph connects directly to a node outside it, the subgraph inherits the parent direction. <a href="https://mermaid.js.org/syntax/flowchart.html#direction-in-subgraphs">Flowchart subgraph directions</a></li>
+<li><strong>Split the diagram when readers have two different questions.</strong> Keep the flowchart for “Where does the photo go?” Use a separate sequence diagram for “Which service sends each message, and when?”</li>
+</ul>
+<p><strong>Try it.</strong> Add a decision that checks whether the retry limit was reached. Send one branch back to the queue and the other to a node named <code>Show processing error</code>. Paste the text inside the backticks into the editor. <a href="https://mermaid.live/">Mermaid Live Editor</a></p>
+<h3 id="pick-the-diagram-that-answers-your-question">Pick the diagram that answers your question</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Diagram</th>
+<th>What to look up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What are the steps and branches?</td>
+<td>Flowchart</td>
+<td><a href="https://mermaid.js.org/syntax/flowchart.html">Node shapes, arrows, and subgraphs</a></td>
+</tr>
+<tr>
+<td>Who calls whom, and in what order?</td>
+<td>Sequence diagram</td>
+<td><a href="https://mermaid.js.org/syntax/sequenceDiagram.html">Alternatives, loops, and parallel messages</a></td>
+</tr>
+<tr>
+<td>Which states can a job move through?</td>
+<td>State diagram</td>
+<td><a href="https://mermaid.js.org/syntax/stateDiagram.html">States and transitions</a></td>
+</tr>
+<tr>
+<td>How do database tables relate?</td>
+<td>Entity relationship diagram</td>
+<td><a href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">Relationships and cardinality</a></td>
+</tr>
+<tr>
+<td>How do classes connect?</td>
+<td>Class diagram</td>
+<td><a href="https://mermaid.js.org/syntax/classDiagram.html">Members and relationships</a></td>
+</tr>
+</tbody>
+</table>
+<p>Browse <a href="https://mermaid.js.org/syntax/all-examples.html">rendered Mermaid examples</a> for patterns to adapt and the <a href="https://mermaid.js.org/config/layouts.html">Mermaid layout reference</a> for layout options.</p>
 <h2 id="4-practice">4. Practice</h2>
 <p>Create a mini README for a function named <code>double(number)</code>.</p>
 <ol>

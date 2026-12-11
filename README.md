@@ -5,6 +5,7 @@ Write a clear README, explain a function, and turn a few lines of text into a di
 - [Markdown basics](#1-markdown-basics)
 - [Code and functions](#2-code-and-functions)
 - [Mermaid diagrams](#3-mermaid-diagrams)
+- [Building complex Mermaid graphs](#building-complex-mermaid-graphs)
 - [Practice](#4-practice)
 
 ## 1. Markdown basics
@@ -152,6 +153,103 @@ sequenceDiagram
 - **Mermaid reports a syntax error.** Start with `flowchart TD` and `A[Start] --> B[Finish]` on separate lines. Add your nodes and arrows back one line at a time.
 - **A label contains punctuation and fails to parse.** Try quoting the label, as in `A["Read README.md (first draft)"]`.
 - **You want to show the literal backticks.** Wrap the example in a fence with four backticks so it can contain a three-backtick fence.
+
+## Building complex Mermaid graphs
+
+Let's map what happens after someone uploads a photo. The upload service checks the file, a queue holds valid jobs, and a worker creates thumbnails. We'll build the diagram in three passes.
+
+### Start with the main path
+
+Write down the steps for a successful upload. Use short, descriptive IDs such as `Validate` and `Resize`. The labels inside brackets can be more descriptive.
+
+````markdown
+```mermaid
+flowchart TD
+    Upload[Upload a photo] --> Validate[Check the file]
+    Validate --> Queue[Thumbnail queue]
+    Queue --> Resize[Create thumbnail]
+    Resize --> Store[Save thumbnail]
+```
+````
+
+### Add decisions and group related steps
+
+In the full example below, look for three changes.
+
+1. **Show what can go wrong.** Use braces for a decision and label each outgoing arrow. An unsupported file ends at an error message. A temporary resize failure goes back to the queue.
+2. **Group steps by who handles them.** Wrap related nodes in `subgraph ID [Visible name]` and `end`. Define the nodes inside their groups, then connect groups by drawing arrows between node IDs.
+3. **Give dashed arrows a meaning.** Use `Resize -.-> Queue` for the retry. A solid arrow shows a normal handoff in this example. A dashed arrow labeled “Retry” is easy to spot when tracing a failure.
+
+**Copy the complete Markdown**
+
+````markdown
+```mermaid
+flowchart TD
+    accTitle: Photo upload and thumbnail processing
+    accDescr: The upload service checks each photo. Valid files go to a queue for resizing. Temporary failures return to the queue.
+
+    subgraph Intake [Upload service]
+        Upload[Upload a photo] --> Validate{Supported file?}
+        Validate -->|No| Reject[Show file error]
+    end
+
+    Queue[(Thumbnail queue)]
+
+    subgraph Worker [Thumbnail worker]
+        Resize[Create thumbnail] -->|Success| Store[Save thumbnail]
+    end
+
+    Validate -->|Yes| Queue
+    Queue --> Resize
+    Resize -. Retry .-> Queue
+```
+````
+
+**Rendered diagram**
+
+```mermaid
+flowchart TD
+    accTitle: Photo upload and thumbnail processing
+    accDescr: The upload service checks each photo. Valid files go to a queue for resizing. Temporary failures return to the queue.
+
+    subgraph Intake [Upload service]
+        Upload[Upload a photo] --> Validate{Supported file?}
+        Validate -->|No| Reject[Show file error]
+    end
+
+    Queue[(Thumbnail queue)]
+
+    subgraph Worker [Thumbnail worker]
+        Resize[Create thumbnail] -->|Success| Store[Save thumbnail]
+    end
+
+    Validate -->|Yes| Queue
+    Queue --> Resize
+    Resize -. Retry .-> Queue
+```
+
+`accTitle` and `accDescr` give the rendered diagram an accessible title and description. [Mermaid accessibility syntax](https://mermaid.js.org/config/accessibility.html)
+
+### Make the layout easier to follow
+
+- **Pick a reading direction.** Start with `TD` for a tall diagram. Try `LR` when you have room to read it left to right.
+- **Preview after adding each branch.** Follow each path from the starting node. Check where it ends or where it returns.
+- **Check cross-group arrows first when a group changes direction.** If a node inside a subgraph connects directly to a node outside it, the subgraph inherits the parent direction. [Flowchart subgraph directions](https://mermaid.js.org/syntax/flowchart.html#direction-in-subgraphs)
+- **Split the diagram when readers have two different questions.** Keep the flowchart for “Where does the photo go?” Use a separate sequence diagram for “Which service sends each message, and when?”
+
+**Try it.** Add a decision that checks whether the retry limit was reached. Send one branch back to the queue and the other to a node named `Show processing error`. Paste the text inside the backticks into the editor. [Mermaid Live Editor](https://mermaid.live/)
+
+### Pick the diagram that answers your question
+
+| Question | Diagram | What to look up |
+| --- | --- | --- |
+| What are the steps and branches? | Flowchart | [Node shapes, arrows, and subgraphs](https://mermaid.js.org/syntax/flowchart.html) |
+| Who calls whom, and in what order? | Sequence diagram | [Alternatives, loops, and parallel messages](https://mermaid.js.org/syntax/sequenceDiagram.html) |
+| Which states can a job move through? | State diagram | [States and transitions](https://mermaid.js.org/syntax/stateDiagram.html) |
+| How do database tables relate? | Entity relationship diagram | [Relationships and cardinality](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) |
+| How do classes connect? | Class diagram | [Members and relationships](https://mermaid.js.org/syntax/classDiagram.html) |
+
+Browse [rendered Mermaid examples](https://mermaid.js.org/syntax/all-examples.html) for patterns to adapt and the [Mermaid layout reference](https://mermaid.js.org/config/layouts.html) for layout options.
 
 ## 4. Practice
 
