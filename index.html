@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Markdown, document functions, and draw Mermaid diagrams with copyable examples.">
+  <title>Markdown from scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <main><h1 id="markdown-from-scratch">Markdown from scratch</h1>
+<p>Write a clear README, explain a function, and turn a few lines of text into a diagram. Copy the examples into a file named <code>README.md</code> and open its Markdown preview as you go.</p>
+<ul>
+<li><a href="#1-markdown-basics">Markdown basics</a></li>
+<li><a href="#2-code-and-functions">Code and functions</a></li>
+<li><a href="#3-mermaid-diagrams">Mermaid diagrams</a></li>
+<li><a href="#4-practice">Practice</a></li>
+</ul>
+<h2 id="1-markdown-basics">1. Markdown basics</h2>
+<p>Markdown is plain text with a few formatting cues. Start with one <code>#</code> heading for the page title, then use <code>##</code> for sections and <code>###</code> for subsections. Put a space after the <code>#</code> and leave a blank line between paragraphs.</p>
+<div class="snippet"><pre><code class="language-markdown"># Recipe app
+
+## Getting started
+
+Save your **favorite recipes** in one place.
+
+- Add a recipe.
+- Search by ingredient.
+
+[See the demo](https://example.com)
+</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Type</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bold</td>
+<td><code>**important**</code></td>
+<td><strong>important</strong></td>
+</tr>
+<tr>
+<td>Italic</td>
+<td><code>*optional*</code></td>
+<td><em>optional</em></td>
+</tr>
+<tr>
+<td>Inline code</td>
+<td><code>`config.json`</code></td>
+<td><code>config.json</code></td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code>[GitHub](https://github.com)</code></td>
+<td><a href="https://github.com">GitHub</a></td>
+</tr>
+<tr>
+<td>Bullet</td>
+<td><code>- First step</code></td>
+<td>A bulleted item</td>
+</tr>
+<tr>
+<td>Numbered list</td>
+<td><code>1. First step</code></td>
+<td>A numbered item</td>
+</tr>
+<tr>
+<td>Image</td>
+<td><code>![Settings screen](images/settings.png)</code></td>
+<td>An image with alt text</td>
+</tr>
+<tr>
+<td>GitHub checklist</td>
+<td><code>- [ ] Add tests</code></td>
+<td>An unchecked task</td>
+</tr>
+</tbody>
+</table>
+<p>Start each list item on its own line. For an image stored in your repo, the path is relative to the Markdown file. Describe what the image shows in the square brackets.</p>
+<h2 id="2-code-and-functions">2. Code and functions</h2>
+<p>Use single backticks for short names like <code>greet()</code>. For several lines, put three backticks on a line before the code and three on a line after it. Add a language name like <code>python</code> after the opening backticks to enable syntax highlighting in supported previews.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```python
+def greet(name):
+    return f&quot;Hello, {name}!&quot;
+```
+</code></pre>
+</div>
+<p><strong>Rendered code block</strong></p>
+<div class="snippet"><pre><code class="language-python">def greet(name):
+    return f&quot;Hello, {name}!&quot;
+</code></pre>
+</div>
+<p>A Markdown preview displays the Python code. Run it with Python to see it execute.</p>
+<h3 id="documenting-a-function">Documenting a function</h3>
+<p>Give the function its own heading. Explain what it does, what the caller passes in, and what it returns. Include an example call with its expected result. If there are exceptions or side effects, describe when they happen.</p>
+<div class="snippet"><pre><code class="language-markdown">### `greet(name)`
+
+Builds a greeting for a person.
+
+| Input | Type | Meaning |
+| --- | --- | --- |
+| `name` | `str` | The person's name. |
+
+**Returns** a string containing the greeting.
+
+```python
+greet(&quot;Sam&quot;)  # &quot;Hello, Sam!&quot;
+```
+</code></pre>
+</div>
+<h2 id="3-mermaid-diagrams">3. Mermaid diagrams</h2>
+<p>Mermaid turns text into diagrams. GitHub renders Mermaid in Markdown files when you use a fenced block labeled <code>mermaid</code>. For GitHub Pages or a local editor, the site or preview needs its own Mermaid renderer. This site includes one.</p>
+<h3 id="flowchart-for-steps-and-decisions">Flowchart for steps and decisions</h3>
+<p>Use a flowchart when one step leads to another or a decision splits into paths.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+flowchart TD
+    A[Open a Markdown file] --&gt; B{Does the preview look right?}
+    B --&gt;|Yes| C[Share the guide]
+    B --&gt;|No| D[Fix the formatting]
+    D --&gt; B
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">flowchart TD
+    A[Open a Markdown file] --&gt; B{Does the preview look right?}
+    B --&gt;|Yes| C[Share the guide]
+    B --&gt;|No| D[Fix the formatting]
+    D --&gt; B
+</pre>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flowchart TD</code></td>
+<td>Lay out the diagram from top to bottom. Use <code>LR</code> for left to right.</td>
+</tr>
+<tr>
+<td><code>A[Open a Markdown file]</code></td>
+<td>Create a box with ID <code>A</code> and a visible label.</td>
+</tr>
+<tr>
+<td><code>B{Does the preview look right?}</code></td>
+<td>Create a decision diamond with ID <code>B</code>.</td>
+</tr>
+<tr>
+<td><code>A --&gt; B</code></td>
+<td>Draw an arrow from <code>A</code> to <code>B</code>.</td>
+</tr>
+<tr>
+<td><code>B --&gt;|Yes| C</code></td>
+<td>Add a label to the arrow.</td>
+</tr>
+<tr>
+<td><code>D --&gt; B</code></td>
+<td>Reuse the existing node <code>B</code> to form a loop.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequence-diagram-for-calls-and-responses">Sequence diagram for calls and responses</h3>
+<p>Use a sequence diagram when the order of messages between people, functions, or services matters. Read it from top to bottom.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+sequenceDiagram
+    participant App
+    participant API
+    App-&gt;&gt;API: Request profile
+    API--&gt;&gt;App: Return profile
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">sequenceDiagram
+    participant App
+    participant API
+    App-&gt;&gt;API: Request profile
+    API--&gt;&gt;App: Return profile
+</pre>
+<p><code>participant</code> names a column. <code>-&gt;&gt;</code> draws a solid message arrow. <code>--&gt;&gt;</code> draws a dashed arrow, which this example uses for the response.</p>
+<h3 id="when-the-preview-looks-wrong">When the preview looks wrong</h3>
+<ul>
+<li><strong>You see ordinary text or a code block.</strong> Check that the opening fence says <code>mermaid</code> and that your preview supports Mermaid.</li>
+<li><strong>Mermaid reports a syntax error.</strong> Start with <code>flowchart TD</code> and <code>A[Start] --&gt; B[Finish]</code> on separate lines. Add your nodes and arrows back one line at a time.</li>
+<li><strong>A label contains punctuation and fails to parse.</strong> Try quoting the label, as in <code>A[&quot;Read README.md (first draft)&quot;]</code>.</li>
+<li><strong>You want to show the literal backticks.</strong> Wrap the example in a fence with four backticks so it can contain a three-backtick fence.</li>
+</ul>
+<h2 id="4-practice">4. Practice</h2>
+<p>Create a mini README for a function named <code>double(number)</code>.</p>
+<ol>
+<li>Add a title and a sentence about what the function does.</li>
+<li>Show the function in a <code>python</code> code block.</li>
+<li>Document its input and return value, then show what <code>double(4)</code> returns.</li>
+<li>Draw a flowchart from input to calculation to result.</li>
+</ol>
+<details>
+<summary>See one solution</summary>
+<div class="snippet"><pre><code class="language-markdown"># Double a number
+
+`double(number)` multiplies a number by two.
+
+```python
+def double(number):
+    return number * 2
+
+double(4)  # 8
+```
+
+**Input** An integer or floating-point number.
+
+**Returns** The input multiplied by two.
+
+```mermaid
+flowchart LR
+    A[Number] --&gt; B[Multiply by two] --&gt; C[Result]
+```
+</code></pre>
+</div>
+</details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">GitHub Markdown formatting guide</a></li>
+<li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams">Creating diagrams on GitHub</a></li>
+<li><a href="https://mermaid.js.org/syntax/flowchart.html">Mermaid flowchart syntax</a></li>
+<li><a href="https://mermaid.js.org/syntax/sequenceDiagram.html">Mermaid sequence diagram syntax</a></li>
+</ul>
+</main>
+  <footer><a href="https://github.com/choicespecs/markdown-learning-page">View the Markdown source on GitHub</a></footer>
+</body>
+</html>
