@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Markdown, document functions, and draw Mermaid diagrams with copyable examples.">
+  <title>Markdown tables | Markdown from scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <main>
+
+    <nav class="chapter-home" aria-label="Guide"><a href="./">← All chapters</a></nav>
+    <h1>Markdown tables</h1>
+<p>Use a table when readers need to compare the same details across several rows. This example combines a text column, a centered status column, right-aligned numbers, inline code, and a literal pipe.</p>
+<h3 id="build-and-align-a-table">Build and align a table</h3>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">| Option | Status | Limit | Example |
+| :--- | :---: | ---: | :--- |
+| `--limit` | Optional | 25 | `list --limit 25` |
+| `--format` | Required | — | `json\|csv` |
+| `--verbose` | Optional | — | **Off** by default |
+</code></pre>
+</div>
+<p><strong>Rendered table</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Option</th>
+<th style="text-align:center">Status</th>
+<th style="text-align:right">Limit</th>
+<th style="text-align:left">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>--limit</code></td>
+<td style="text-align:center">Optional</td>
+<td style="text-align:right">25</td>
+<td style="text-align:left"><code>list --limit 25</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--format</code></td>
+<td style="text-align:center">Required</td>
+<td style="text-align:right">—</td>
+<td style="text-align:left"><code>json|csv</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--verbose</code></td>
+<td style="text-align:center">Optional</td>
+<td style="text-align:right">—</td>
+<td style="text-align:left"><strong>Off</strong> by default</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Leave a blank line before the table. Put the column names on the first row.</li>
+<li>Add one separator cell per heading. Use <code>:---</code> to align left, <code>:---:</code> to center, and <code>---:</code> to align right.</li>
+<li>Write each data row on one source line. Keep one cell per heading and use <code>| |</code> if you need an empty cell.</li>
+<li>Escape a literal pipe as <code>\|</code>, even inside backticks. Keep the backslash when copying the source. Bold, links, and inline code can all go in a cell.</li>
+</ol>
+<p><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables">GitHub’s table formatting reference</a></p>
+<h3 id="add-grouped-headers-and-line-breaks">Add grouped headers and line breaks</h3>
+<p>Markdown pipe tables have a single header row. For grouped headers, merged cells, or a caption, use an HTML table in a renderer that allows HTML. <code>colspan=&quot;2&quot;</code> covers two columns, <code>rowspan=&quot;2&quot;</code> covers two rows, and <code>&lt;br&gt;</code> adds a line break inside a cell. Use HTML markup inside the table, such as <code>&lt;code&gt;</code> for code and <code>&lt;strong&gt;</code> for bold. Preview in the renderer where you plan to publish.</p>
+<p><strong>Copy this HTML into your Markdown file</strong></p>
+<div class="snippet"><pre><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Exports by environment&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan=&quot;2&quot; scope=&quot;col&quot;&gt;Environment&lt;/th&gt;
+      &lt;th colspan=&quot;2&quot; scope=&quot;colgroup&quot;&gt;Export formats&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Default&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Optional&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;Production&lt;/th&gt;
+      &lt;td&gt;&lt;code&gt;json&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;code&gt;csv&lt;/code&gt;&lt;br&gt;Requires export access&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+</div>
+<p><strong>Rendered table</strong></p>
+<table>
+  <caption>Exports by environment</caption>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Environment</th>
+      <th colspan="2" scope="colgroup">Export formats</th>
+    </tr>
+    <tr>
+      <th scope="col">Default</th>
+      <th scope="col">Optional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Production</th>
+      <td><code>json</code></td>
+      <td><code>csv</code><br>Requires export access</td>
+    </tr>
+  </tbody>
+</table>
+<h3 id="troubleshoot-a-broken-table">Troubleshoot a broken table</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Markdown displays as plain text</td>
+<td>Add a blank line before the table, check the separator row, and check that your renderer supports pipe tables.</td>
+</tr>
+<tr>
+<td>One row has an extra column</td>
+<td>Look for a literal pipe that needs escaping.</td>
+</tr>
+<tr>
+<td>A row splits across lines</td>
+<td>Keep it on one source line. Use <code>&lt;br&gt;</code> inside the cell if your renderer supports it.</td>
+</tr>
+<tr>
+<td>A wide table is hard to read</td>
+<td>Shorten the headings or split the table by topic. Put lengthy explanations below the table.</td>
+</tr>
+</tbody>
+</table>
+<p>For diagrams that show how database tables relate, see the <a href="mermaid-diagrams.html#map-database-tables-with-a-mermaid-er-diagram">Mermaid database example</a>.</p>
+
+
+    <nav class="chapter-navigation" aria-label="Adjacent chapters">
+      <a rel="prev" href="markdown-basics.html">← Markdown basics</a>
+      <a rel="next" href="code-and-functions.html">Code and functions →</a>
+    </nav>
+  </main>
+  <footer><a href="https://github.com/choicespecs/markdown-learning-page">View the Markdown source on GitHub</a></footer>
+</body>
+</html>

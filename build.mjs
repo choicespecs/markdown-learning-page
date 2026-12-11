@@ -24,6 +24,7 @@ markdown.renderer.rules.heading_open = (tokens, index, options, env, renderer) =
 
 const chapters = [
   { heading: '1. Markdown basics', title: 'Markdown basics', path: 'markdown-basics.html', description: 'Write headings, lists, links, and tables.' },
+  { heading: 'Markdown tables', title: 'Markdown tables', path: 'markdown-tables.html', description: 'Align columns, escape pipes, and create grouped headers.' },
   { heading: '2. Code and functions', title: 'Code and functions', path: 'code-and-functions.html', description: 'Show code examples and explain a function’s inputs and return value.' },
   { heading: '3. Mermaid diagrams', title: 'Mermaid diagrams', path: 'mermaid-diagrams.html', description: 'Draw your first flowchart and sequence diagram.' },
   { heading: 'Building complex Mermaid graphs', title: 'Building complex Mermaid graphs', path: 'complex-mermaid-graphs.html', description: 'Add decisions, subgraphs, and a retry loop to a photo-upload flowchart.' },
@@ -77,7 +78,9 @@ writePage('index.html', 'Markdown from scratch', `
 
 for (const [index, chapter] of chapters.entries()) {
   const chapterTokens = tokens.slice(chapterStarts[index], chapterStarts[index + 1]);
-  const body = markdown.renderer.render(chapterTokens.slice(3), markdown.options, env);
+  const body = markdown.renderer.render(chapterTokens.slice(3), markdown.options, env)
+    .replace('href="#map-database-tables-with-a-mermaid-er-diagram"',
+      'href="mermaid-diagrams.html#map-database-tables-with-a-mermaid-er-diagram"');
   const previous = chapters[index - 1];
   const next = chapters[index + 1];
   const navigation = `

@@ -207,6 +207,72 @@ stateDiagram-v2
     Archived --&gt; [*]
 </pre>
 <p>Use <code>[*]</code> as the start when it appears on the left of an arrow, or the end when it appears on the right. Name states after conditions that persist, such as <code>Draft</code> or <code>Published</code>. Put the action that moves the document on the arrow after <code>:</code>. <a href="https://mermaid.js.org/syntax/stateDiagram.html">Mermaid state diagram syntax</a></p>
+<h3 id="map-database-tables-with-a-mermaid-er-diagram">Map database tables with a Mermaid ER diagram</h3>
+<p>An entity relationship diagram shows tables as boxes, fields as rows, and relationships as lines. This example maps a customer, their orders, the items in each order, and the products those items reference.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+erDiagram
+    direction LR
+    CUSTOMER ||..o{ SALES_ORDER : places
+    SALES_ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||..o{ ORDER_ITEM : appears_in
+
+    CUSTOMER {
+        int id PK
+        string email UK
+    }
+    SALES_ORDER {
+        int id PK
+        int customer_id FK
+        date placed_on
+    }
+    ORDER_ITEM {
+        int order_id PK, FK
+        int line_number PK
+        int product_id FK
+        int quantity
+    }
+    PRODUCT {
+        int id PK
+        string sku UK
+    }
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">erDiagram
+    direction LR
+    CUSTOMER ||..o{ SALES_ORDER : places
+    SALES_ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||..o{ ORDER_ITEM : appears_in
+
+    CUSTOMER {
+        int id PK
+        string email UK
+    }
+    SALES_ORDER {
+        int id PK
+        int customer_id FK
+        date placed_on
+    }
+    ORDER_ITEM {
+        int order_id PK, FK
+        int line_number PK
+        int product_id FK
+        int quantity
+    }
+    PRODUCT {
+        int id PK
+        string sku UK
+    }
+</pre>
+<ol>
+<li>Start the block with <code>erDiagram</code>. Put fields inside braces and write each one as <code>type name</code>, followed by any key markers. <code>PK</code> is a primary key, <code>FK</code> is a foreign key, and <code>UK</code> is a unique key.</li>
+<li>Read the markers next to each table. In the first relationship, the marks beside <code>CUSTOMER</code> mean exactly one customer per order. The circle and crow’s foot beside <code>SALES_ORDER</code> mean a customer can have zero or many orders. The bar and crow’s foot beside <code>ORDER_ITEM</code> mean each order has one or more items.</li>
+<li>Use a solid line for an identifying relationship, where the parent key forms part of the child’s identity. Here an order item is identified by its order ID and line number. Its product ID is a foreign key outside that primary key, so the product relationship is dotted.</li>
+<li>Label each relationship with a verb. Keep table and field names consistent with the schema so readers can match the diagram to the database.</li>
+</ol>
+<p><a href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">Mermaid ER syntax and cardinality reference</a></p>
 <h3 id="make-a-diagram-easier-to-read">Make a diagram easier to read</h3>
 <table>
 <thead>

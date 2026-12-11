@@ -3,6 +3,7 @@
 Write a clear README, explain a function, and turn a few lines of text into a diagram. Copy the examples into a file named `README.md` and open its Markdown preview as you go.
 
 - [Markdown basics](#1-markdown-basics)
+- [Markdown tables](#markdown-tables)
 - [Code and functions](#2-code-and-functions)
 - [Mermaid diagrams](#3-mermaid-diagrams)
 - [Building complex Mermaid graphs](#building-complex-mermaid-graphs)
@@ -36,6 +37,100 @@ Save your **favorite recipes** in one place.
 | GitHub checklist | `- [ ] Add tests` | An unchecked task |
 
 Start each list item on its own line. For an image stored in your repo, the path is relative to the Markdown file. Describe what the image shows in the square brackets.
+
+## Markdown tables
+
+Use a table when readers need to compare the same details across several rows. This example combines a text column, a centered status column, right-aligned numbers, inline code, and a literal pipe.
+
+### Build and align a table
+
+**Copy this Markdown**
+
+```markdown
+| Option | Status | Limit | Example |
+| :--- | :---: | ---: | :--- |
+| `--limit` | Optional | 25 | `list --limit 25` |
+| `--format` | Required | — | `json\|csv` |
+| `--verbose` | Optional | — | **Off** by default |
+```
+
+**Rendered table**
+
+| Option | Status | Limit | Example |
+| :--- | :---: | ---: | :--- |
+| `--limit` | Optional | 25 | `list --limit 25` |
+| `--format` | Required | — | `json\|csv` |
+| `--verbose` | Optional | — | **Off** by default |
+
+1. Leave a blank line before the table. Put the column names on the first row.
+2. Add one separator cell per heading. Use `:---` to align left, `:---:` to center, and `---:` to align right.
+3. Write each data row on one source line. Keep one cell per heading and use `| |` if you need an empty cell.
+4. Escape a literal pipe as `\|`, even inside backticks. Keep the backslash when copying the source. Bold, links, and inline code can all go in a cell.
+
+[GitHub’s table formatting reference](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables)
+
+### Add grouped headers and line breaks
+
+Markdown pipe tables have a single header row. For grouped headers, merged cells, or a caption, use an HTML table in a renderer that allows HTML. `colspan="2"` covers two columns, `rowspan="2"` covers two rows, and `<br>` adds a line break inside a cell. Use HTML markup inside the table, such as `<code>` for code and `<strong>` for bold. Preview in the renderer where you plan to publish.
+
+**Copy this HTML into your Markdown file**
+
+```html
+<table>
+  <caption>Exports by environment</caption>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Environment</th>
+      <th colspan="2" scope="colgroup">Export formats</th>
+    </tr>
+    <tr>
+      <th scope="col">Default</th>
+      <th scope="col">Optional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Production</th>
+      <td><code>json</code></td>
+      <td><code>csv</code><br>Requires export access</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+**Rendered table**
+
+<table>
+  <caption>Exports by environment</caption>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Environment</th>
+      <th colspan="2" scope="colgroup">Export formats</th>
+    </tr>
+    <tr>
+      <th scope="col">Default</th>
+      <th scope="col">Optional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Production</th>
+      <td><code>json</code></td>
+      <td><code>csv</code><br>Requires export access</td>
+    </tr>
+  </tbody>
+</table>
+
+### Troubleshoot a broken table
+
+| Symptom | Check |
+| --- | --- |
+| The Markdown displays as plain text | Add a blank line before the table, check the separator row, and check that your renderer supports pipe tables. |
+| One row has an extra column | Look for a literal pipe that needs escaping. |
+| A row splits across lines | Keep it on one source line. Use `<br>` inside the cell if your renderer supports it. |
+| A wide table is hard to read | Shorten the headings or split the table by topic. Put lengthy explanations below the table. |
+
+For diagrams that show how database tables relate, see the [Mermaid database example](#map-database-tables-with-a-mermaid-er-diagram).
 
 ## 2. Code and functions
 
@@ -289,6 +384,79 @@ stateDiagram-v2
 ```
 
 Use `[*]` as the start when it appears on the left of an arrow, or the end when it appears on the right. Name states after conditions that persist, such as `Draft` or `Published`. Put the action that moves the document on the arrow after `:`. [Mermaid state diagram syntax](https://mermaid.js.org/syntax/stateDiagram.html)
+
+### Map database tables with a Mermaid ER diagram
+
+An entity relationship diagram shows tables as boxes, fields as rows, and relationships as lines. This example maps a customer, their orders, the items in each order, and the products those items reference.
+
+**Copy this Markdown**
+
+````markdown
+```mermaid
+erDiagram
+    direction LR
+    CUSTOMER ||..o{ SALES_ORDER : places
+    SALES_ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||..o{ ORDER_ITEM : appears_in
+
+    CUSTOMER {
+        int id PK
+        string email UK
+    }
+    SALES_ORDER {
+        int id PK
+        int customer_id FK
+        date placed_on
+    }
+    ORDER_ITEM {
+        int order_id PK, FK
+        int line_number PK
+        int product_id FK
+        int quantity
+    }
+    PRODUCT {
+        int id PK
+        string sku UK
+    }
+```
+````
+
+**Rendered diagram**
+
+```mermaid
+erDiagram
+    direction LR
+    CUSTOMER ||..o{ SALES_ORDER : places
+    SALES_ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||..o{ ORDER_ITEM : appears_in
+
+    CUSTOMER {
+        int id PK
+        string email UK
+    }
+    SALES_ORDER {
+        int id PK
+        int customer_id FK
+        date placed_on
+    }
+    ORDER_ITEM {
+        int order_id PK, FK
+        int line_number PK
+        int product_id FK
+        int quantity
+    }
+    PRODUCT {
+        int id PK
+        string sku UK
+    }
+```
+
+1. Start the block with `erDiagram`. Put fields inside braces and write each one as `type name`, followed by any key markers. `PK` is a primary key, `FK` is a foreign key, and `UK` is a unique key.
+2. Read the markers next to each table. In the first relationship, the marks beside `CUSTOMER` mean exactly one customer per order. The circle and crow’s foot beside `SALES_ORDER` mean a customer can have zero or many orders. The bar and crow’s foot beside `ORDER_ITEM` mean each order has one or more items.
+3. Use a solid line for an identifying relationship, where the parent key forms part of the child’s identity. Here an order item is identified by its order ID and line number. Its product ID is a foreign key outside that primary key, so the product relationship is dotted.
+4. Label each relationship with a verb. Keep table and field names consistent with the schema so readers can match the diagram to the database.
+
+[Mermaid ER syntax and cardinality reference](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
 
 ### Make a diagram easier to read
 
