@@ -87,6 +87,158 @@ sequenceDiagram
     API--&gt;&gt;App: Return profile
 </pre>
 <p><code>participant</code> names a column. <code>-&gt;&gt;</code> draws a solid message arrow. <code>--&gt;&gt;</code> draws a dashed arrow, which this example uses for the response.</p>
+<h3 id="show-parallel-work-in-a-release-flowchart">Show parallel work in a release flowchart</h3>
+<p>After a build succeeds, unit tests and a lint check can run independently. Draw two arrows out of the build and connect both checks to a decision. Label the decision <strong>Both checks passed?</strong> so the reader knows it waits for both results. Mermaid draws the workflow from your description.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+flowchart TD
+    accTitle: Release checks
+    accDescr: Build once, run unit tests and lint in parallel, then publish or review the failures.
+    Build[Build package] --&gt; Tests[Run unit tests]
+    Build --&gt; Lint[Run lint checks]
+    Tests --&gt; Gate{Both checks passed?}
+    Lint --&gt; Gate
+    Gate --&gt;|Yes| Publish[Publish release]
+    Gate --&gt;|No| Review[Review failures]
+    Review -. Rerun after fixes .-&gt; Build
+
+    classDef decision fill:#fff2cb,stroke:#8a6000,color:#302100
+    classDef outcome fill:#e4f2ec,stroke:#216548,color:#15382b
+    class Gate decision
+    class Publish,Review outcome
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">flowchart TD
+    accTitle: Release checks
+    accDescr: Build once, run unit tests and lint in parallel, then publish or review the failures.
+    Build[Build package] --&gt; Tests[Run unit tests]
+    Build --&gt; Lint[Run lint checks]
+    Tests --&gt; Gate{Both checks passed?}
+    Lint --&gt; Gate
+    Gate --&gt;|Yes| Publish[Publish release]
+    Gate --&gt;|No| Review[Review failures]
+    Review -. Rerun after fixes .-&gt; Build
+
+    classDef decision fill:#fff2cb,stroke:#8a6000,color:#302100
+    classDef outcome fill:#e4f2ec,stroke:#216548,color:#15382b
+    class Gate decision
+    class Publish,Review outcome
+</pre>
+<p>Write one arrow per line while the diagram is growing. Use <code>classDef</code> to define a reusable style, then <code>class</code> to apply it to one or more node IDs. This example highlights the decision and the outcomes. The labels and arrow styles still tell you what happens if you view it in grayscale. <a href="https://mermaid.js.org/syntax/flowchart.html">Mermaid flowchart syntax</a></p>
+<h3 id="show-parallel-calls-and-alternate-outcomes-in-a-sequence-diagram">Show parallel calls and alternate outcomes in a sequence diagram</h3>
+<p>A checkout service checks stock and calculates shipping at the same time. Once both checks return, checkout either shows an estimate or asks the shopper to update their cart.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+sequenceDiagram
+    accTitle: Checkout with parallel stock and shipping checks
+    accDescr: Checkout calls stock and shipping independently, then returns an estimate or asks the shopper to update the cart.
+    actor Shopper
+    participant Checkout
+    participant Stock
+    participant Shipping
+
+    Shopper-&gt;&gt;Checkout: Request checkout estimate
+    par Check availability
+        Checkout-&gt;&gt;Stock: Check cart items
+        Stock--&gt;&gt;Checkout: Availability
+    and Calculate shipping
+        Checkout-&gt;&gt;Shipping: Request shipping cost
+        Shipping--&gt;&gt;Checkout: Shipping estimate
+    end
+    alt Items available
+        Checkout--&gt;&gt;Shopper: Show total with shipping
+    else Items unavailable
+        Checkout--&gt;&gt;Shopper: Ask shopper to update cart
+    end
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">sequenceDiagram
+    accTitle: Checkout with parallel stock and shipping checks
+    accDescr: Checkout calls stock and shipping independently, then returns an estimate or asks the shopper to update the cart.
+    actor Shopper
+    participant Checkout
+    participant Stock
+    participant Shipping
+
+    Shopper-&gt;&gt;Checkout: Request checkout estimate
+    par Check availability
+        Checkout-&gt;&gt;Stock: Check cart items
+        Stock--&gt;&gt;Checkout: Availability
+    and Calculate shipping
+        Checkout-&gt;&gt;Shipping: Request shipping cost
+        Shipping--&gt;&gt;Checkout: Shipping estimate
+    end
+    alt Items available
+        Checkout--&gt;&gt;Shopper: Show total with shipping
+    else Items unavailable
+        Checkout--&gt;&gt;Shopper: Ask shopper to update cart
+    end
+</pre>
+<p>Add <code>par</code> for the first concurrent branch, <code>and</code> for the next, and <code>end</code> to close the group. Use <code>alt</code> and <code>else</code> for paths chosen by a condition. Use <code>opt</code> for a single optional path, such as applying a coupon, and <code>loop</code> for repeated messages, such as checking the status of a pending job. Preview each block before nesting another one. <a href="https://mermaid.js.org/syntax/sequenceDiagram.html">Mermaid sequence diagram syntax</a></p>
+<h3 id="show-how-a-document-changes-state">Show how a document changes state</h3>
+<p>Use a state diagram when you need to know which transitions are allowed. This example follows a draft that can be approved, sent back for edits, or archived after publication.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+stateDiagram-v2
+    accTitle: Document approval lifecycle
+    accDescr: A draft can go to review, return for edits, or be published after approval and later archived.
+    [*] --&gt; Draft
+    Draft --&gt; InReview: Submit
+    InReview --&gt; Draft: Request changes
+    InReview --&gt; Published: Approve
+    Published --&gt; Archived: Archive
+    Archived --&gt; [*]
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">stateDiagram-v2
+    accTitle: Document approval lifecycle
+    accDescr: A draft can go to review, return for edits, or be published after approval and later archived.
+    [*] --&gt; Draft
+    Draft --&gt; InReview: Submit
+    InReview --&gt; Draft: Request changes
+    InReview --&gt; Published: Approve
+    Published --&gt; Archived: Archive
+    Archived --&gt; [*]
+</pre>
+<p>Use <code>[*]</code> as the start when it appears on the left of an arrow, or the end when it appears on the right. Name states after conditions that persist, such as <code>Draft</code> or <code>Published</code>. Put the action that moves the document on the arrow after <code>:</code>. <a href="https://mermaid.js.org/syntax/stateDiagram.html">Mermaid state diagram syntax</a></p>
+<h3 id="make-a-diagram-easier-to-read">Make a diagram easier to read</h3>
+<table>
+<thead>
+<tr>
+<th>What you want to show</th>
+<th>How to draw it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A boundary between teams or services</td>
+<td>Put related flowchart nodes in a <code>subgraph</code> and give it a short title.</td>
+</tr>
+<tr>
+<td>Which arrows represent retries</td>
+<td>Use dashed arrows and label them with the condition or action, such as “Retry after timeout.”</td>
+</tr>
+<tr>
+<td>Which step readers should look at first</td>
+<td>Give one decision or outcome a reusable <code>classDef</code> style.</td>
+</tr>
+<tr>
+<td>Why a message matters</td>
+<td>In a sequence diagram, add a line such as <code>Note over Checkout,Stock: Stock is checked before orders are placed</code>.</td>
+</tr>
+<tr>
+<td>A consistent look across a whole diagram</td>
+<td>Use Mermaid's theme configuration in diagram frontmatter and check the result in your target preview.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with the most common path, then add one branch at a time. If labels or arrows crowd the diagram, try changing <code>TD</code> to <code>LR</code>, shortening node labels, or giving a detailed interaction its own sequence diagram. <a href="https://mermaid.js.org/config/layouts.html">Mermaid layout options</a> · <a href="https://mermaid.js.org/config/theming.html">Mermaid themes</a></p>
 <h3 id="when-the-preview-looks-wrong">When the preview looks wrong</h3>
 <ul>
 <li><strong>You see ordinary text or a code block.</strong> Check that the opening fence says <code>mermaid</code> and that your preview supports Mermaid.</li>

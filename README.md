@@ -146,6 +146,162 @@ sequenceDiagram
 
 `participant` names a column. `->>` draws a solid message arrow. `-->>` draws a dashed arrow, which this example uses for the response.
 
+### Show parallel work in a release flowchart
+
+After a build succeeds, unit tests and a lint check can run independently. Draw two arrows out of the build and connect both checks to a decision. Label the decision **Both checks passed?** so the reader knows it waits for both results. Mermaid draws the workflow from your description.
+
+**Copy this Markdown**
+
+````markdown
+```mermaid
+flowchart TD
+    accTitle: Release checks
+    accDescr: Build once, run unit tests and lint in parallel, then publish or review the failures.
+    Build[Build package] --> Tests[Run unit tests]
+    Build --> Lint[Run lint checks]
+    Tests --> Gate{Both checks passed?}
+    Lint --> Gate
+    Gate -->|Yes| Publish[Publish release]
+    Gate -->|No| Review[Review failures]
+    Review -. Rerun after fixes .-> Build
+
+    classDef decision fill:#fff2cb,stroke:#8a6000,color:#302100
+    classDef outcome fill:#e4f2ec,stroke:#216548,color:#15382b
+    class Gate decision
+    class Publish,Review outcome
+```
+````
+
+**Rendered diagram**
+
+```mermaid
+flowchart TD
+    accTitle: Release checks
+    accDescr: Build once, run unit tests and lint in parallel, then publish or review the failures.
+    Build[Build package] --> Tests[Run unit tests]
+    Build --> Lint[Run lint checks]
+    Tests --> Gate{Both checks passed?}
+    Lint --> Gate
+    Gate -->|Yes| Publish[Publish release]
+    Gate -->|No| Review[Review failures]
+    Review -. Rerun after fixes .-> Build
+
+    classDef decision fill:#fff2cb,stroke:#8a6000,color:#302100
+    classDef outcome fill:#e4f2ec,stroke:#216548,color:#15382b
+    class Gate decision
+    class Publish,Review outcome
+```
+
+Write one arrow per line while the diagram is growing. Use `classDef` to define a reusable style, then `class` to apply it to one or more node IDs. This example highlights the decision and the outcomes. The labels and arrow styles still tell you what happens if you view it in grayscale. [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html)
+
+### Show parallel calls and alternate outcomes in a sequence diagram
+
+A checkout service checks stock and calculates shipping at the same time. Once both checks return, checkout either shows an estimate or asks the shopper to update their cart.
+
+**Copy this Markdown**
+
+````markdown
+```mermaid
+sequenceDiagram
+    accTitle: Checkout with parallel stock and shipping checks
+    accDescr: Checkout calls stock and shipping independently, then returns an estimate or asks the shopper to update the cart.
+    actor Shopper
+    participant Checkout
+    participant Stock
+    participant Shipping
+
+    Shopper->>Checkout: Request checkout estimate
+    par Check availability
+        Checkout->>Stock: Check cart items
+        Stock-->>Checkout: Availability
+    and Calculate shipping
+        Checkout->>Shipping: Request shipping cost
+        Shipping-->>Checkout: Shipping estimate
+    end
+    alt Items available
+        Checkout-->>Shopper: Show total with shipping
+    else Items unavailable
+        Checkout-->>Shopper: Ask shopper to update cart
+    end
+```
+````
+
+**Rendered diagram**
+
+```mermaid
+sequenceDiagram
+    accTitle: Checkout with parallel stock and shipping checks
+    accDescr: Checkout calls stock and shipping independently, then returns an estimate or asks the shopper to update the cart.
+    actor Shopper
+    participant Checkout
+    participant Stock
+    participant Shipping
+
+    Shopper->>Checkout: Request checkout estimate
+    par Check availability
+        Checkout->>Stock: Check cart items
+        Stock-->>Checkout: Availability
+    and Calculate shipping
+        Checkout->>Shipping: Request shipping cost
+        Shipping-->>Checkout: Shipping estimate
+    end
+    alt Items available
+        Checkout-->>Shopper: Show total with shipping
+    else Items unavailable
+        Checkout-->>Shopper: Ask shopper to update cart
+    end
+```
+
+Add `par` for the first concurrent branch, `and` for the next, and `end` to close the group. Use `alt` and `else` for paths chosen by a condition. Use `opt` for a single optional path, such as applying a coupon, and `loop` for repeated messages, such as checking the status of a pending job. Preview each block before nesting another one. [Mermaid sequence diagram syntax](https://mermaid.js.org/syntax/sequenceDiagram.html)
+
+### Show how a document changes state
+
+Use a state diagram when you need to know which transitions are allowed. This example follows a draft that can be approved, sent back for edits, or archived after publication.
+
+**Copy this Markdown**
+
+````markdown
+```mermaid
+stateDiagram-v2
+    accTitle: Document approval lifecycle
+    accDescr: A draft can go to review, return for edits, or be published after approval and later archived.
+    [*] --> Draft
+    Draft --> InReview: Submit
+    InReview --> Draft: Request changes
+    InReview --> Published: Approve
+    Published --> Archived: Archive
+    Archived --> [*]
+```
+````
+
+**Rendered diagram**
+
+```mermaid
+stateDiagram-v2
+    accTitle: Document approval lifecycle
+    accDescr: A draft can go to review, return for edits, or be published after approval and later archived.
+    [*] --> Draft
+    Draft --> InReview: Submit
+    InReview --> Draft: Request changes
+    InReview --> Published: Approve
+    Published --> Archived: Archive
+    Archived --> [*]
+```
+
+Use `[*]` as the start when it appears on the left of an arrow, or the end when it appears on the right. Name states after conditions that persist, such as `Draft` or `Published`. Put the action that moves the document on the arrow after `:`. [Mermaid state diagram syntax](https://mermaid.js.org/syntax/stateDiagram.html)
+
+### Make a diagram easier to read
+
+| What you want to show | How to draw it |
+| --- | --- |
+| A boundary between teams or services | Put related flowchart nodes in a `subgraph` and give it a short title. |
+| Which arrows represent retries | Use dashed arrows and label them with the condition or action, such as “Retry after timeout.” |
+| Which step readers should look at first | Give one decision or outcome a reusable `classDef` style. |
+| Why a message matters | In a sequence diagram, add a line such as `Note over Checkout,Stock: Stock is checked before orders are placed`. |
+| A consistent look across a whole diagram | Use Mermaid's theme configuration in diagram frontmatter and check the result in your target preview. |
+
+Start with the most common path, then add one branch at a time. If labels or arrows crowd the diagram, try changing `TD` to `LR`, shortening node labels, or giving a detailed interaction its own sequence diagram. [Mermaid layout options](https://mermaid.js.org/config/layouts.html) · [Mermaid themes](https://mermaid.js.org/config/theming.html)
+
 ### When the preview looks wrong
 
 - **You see ordinary text or a code block.** Check that the opening fence says `mermaid` and that your preview supports Mermaid.
