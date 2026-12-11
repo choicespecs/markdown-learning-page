@@ -27,7 +27,6 @@ const chapters = [
   { heading: '2. Code and functions', title: 'Code and functions', path: 'code-and-functions.html', description: 'Show code examples and explain a function’s inputs and return value.' },
   { heading: '3. Mermaid diagrams', title: 'Mermaid diagrams', path: 'mermaid-diagrams.html', description: 'Draw your first flowchart and sequence diagram.' },
   { heading: 'Building complex Mermaid graphs', title: 'Building complex Mermaid graphs', path: 'complex-mermaid-graphs.html', description: 'Add decisions, subgraphs, and a retry loop to a photo-upload flowchart.' },
-  { heading: '4. Practice', title: 'Practice', path: 'practice.html', description: 'Write a mini README and compare it with a sample solution.' },
   { heading: 'References', title: 'References', path: 'references.html', description: 'Find the official Markdown and Mermaid documentation.' },
 ];
 

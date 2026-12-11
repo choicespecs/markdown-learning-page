@@ -6,7 +6,6 @@ Write a clear README, explain a function, and turn a few lines of text into a di
 - [Code and functions](#2-code-and-functions)
 - [Mermaid diagrams](#3-mermaid-diagrams)
 - [Building complex Mermaid graphs](#building-complex-mermaid-graphs)
-- [Practice](#4-practice)
 
 ## 1. Markdown basics
 
@@ -237,7 +236,7 @@ flowchart TD
 - **Check cross-group arrows first when a group changes direction.** If a node inside a subgraph connects directly to a node outside it, the subgraph inherits the parent direction. [Flowchart subgraph directions](https://mermaid.js.org/syntax/flowchart.html#direction-in-subgraphs)
 - **Split the diagram when readers have two different questions.** Keep the flowchart for “Where does the photo go?” Use a separate sequence diagram for “Which service sends each message, and when?”
 
-**Try it.** Add a decision that checks whether the retry limit was reached. Send one branch back to the queue and the other to a node named `Show processing error`. Paste the text inside the backticks into the editor. [Mermaid Live Editor](https://mermaid.live/)
+To preview a diagram while editing, paste the text inside the backticks into the [Mermaid Live Editor](https://mermaid.live/).
 
 ### Pick the diagram that answers your question
 
@@ -250,42 +249,6 @@ flowchart TD
 | How do classes connect? | Class diagram | [Members and relationships](https://mermaid.js.org/syntax/classDiagram.html) |
 
 Browse [rendered Mermaid examples](https://mermaid.js.org/syntax/all-examples.html) for patterns to adapt and the [Mermaid layout reference](https://mermaid.js.org/config/layouts.html) for layout options.
-
-## 4. Practice
-
-Create a mini README for a function named `double(number)`.
-
-1. Add a title and a sentence about what the function does.
-2. Show the function in a `python` code block.
-3. Document its input and return value, then show what `double(4)` returns.
-4. Draw a flowchart from input to calculation to result.
-
-<details>
-<summary>See one solution</summary>
-
-````markdown
-# Double a number
-
-`double(number)` multiplies a number by two.
-
-```python
-def double(number):
-    return number * 2
-
-double(4)  # 8
-```
-
-**Input** An integer or floating-point number.
-
-**Returns** The input multiplied by two.
-
-```mermaid
-flowchart LR
-    A[Number] --> B[Multiply by two] --> C[Result]
-```
-````
-
-</details>
 
 ## References
 
