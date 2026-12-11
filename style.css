@@ -58,3 +58,12 @@ th { background: #eaece5; }
   margin-top: 2rem;
   padding-top: .9rem;
 }
+td { background: #fff; }
+caption {
+  caption-side: top;
+  padding: .5rem .65rem;
+  background: #e0e9df;
+  color: #182d28;
+  font-weight: 650;
+  text-align: left;
+}

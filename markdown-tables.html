@@ -13,17 +13,36 @@
 
     <nav class="chapter-home" aria-label="Guide"><a href="./">← All chapters</a></nav>
     <h1>Markdown tables</h1>
-<p>Use a table when readers need to compare the same details across several rows. This example combines a text column, a centered status column, right-aligned numbers, inline code, and a literal pipe.</p>
-<h3 id="build-and-align-a-table">Build and align a table</h3>
-<p><strong>Copy this Markdown</strong></p>
-<div class="snippet"><pre><code class="language-markdown">| Option | Status | Limit | Example |
-| :--- | :---: | ---: | :--- |
-| `--limit` | Optional | 25 | `list --limit 25` |
-| `--format` | Required | — | `json\|csv` |
-| `--verbose` | Optional | — | **Off** by default |
+<h3 id="start-with-two-columns">Start with two columns</h3>
+<p><strong>What you’ll see</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fruit</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>Yellow</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What to type</strong></p>
+<div class="snippet"><pre><code class="language-markdown">| Fruit | Color |
+| --- | --- |
+| Apple | Red |
+| Banana | Yellow |
 </code></pre>
 </div>
-<p><strong>Rendered table</strong></p>
+<p>The first line becomes the bold header. The line of dashes tells Markdown that a table starts here. Each line after that becomes a row, and the pipes separate the cells. Leave a blank line before the table when it follows a paragraph.</p>
+<h3 id="align-text-and-numbers">Align text and numbers</h3>
+<p><strong>What you’ll see</strong></p>
 <table>
 <thead>
 <tr>
@@ -54,16 +73,63 @@
 </tr>
 </tbody>
 </table>
-<ol>
-<li>Leave a blank line before the table. Put the column names on the first row.</li>
-<li>Add one separator cell per heading. Use <code>:---</code> to align left, <code>:---:</code> to center, and <code>---:</code> to align right.</li>
-<li>Write each data row on one source line. Keep one cell per heading and use <code>| |</code> if you need an empty cell.</li>
-<li>Escape a literal pipe as <code>\|</code>, even inside backticks. Keep the backslash when copying the source. Bold, links, and inline code can all go in a cell.</li>
-</ol>
+<p>The status values are centered, the numbers in <strong>Limit</strong> line up on the right, and <code>json|csv</code> fits in one cell.</p>
+<p><strong>What to type</strong></p>
+<div class="snippet"><pre><code class="language-markdown">| Option | Status | Limit | Example |
+| :--- | :---: | ---: | :--- |
+| `--limit` | Optional | 25 | `list --limit 25` |
+| `--format` | Required | — | `json\|csv` |
+| `--verbose` | Optional | — | **Off** by default |
+</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:---</code></td>
+<td>Aligns text to the left</td>
+</tr>
+<tr>
+<td><code>:---:</code></td>
+<td>Centers text</td>
+</tr>
+<tr>
+<td><code>---:</code></td>
+<td>Aligns numbers or text to the right</td>
+</tr>
+</tbody>
+</table>
+<p>Keep one separator and one data cell per heading. Use <code>| |</code> for an empty cell and <code>\|</code> for a literal pipe, even inside backticks. You can also use bold, links, and inline code in cells.</p>
 <p><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables">GitHub’s table formatting reference</a></p>
-<h3 id="add-grouped-headers-and-line-breaks">Add grouped headers and line breaks</h3>
-<p>Markdown pipe tables have a single header row. For grouped headers, merged cells, or a caption, use an HTML table in a renderer that allows HTML. <code>colspan=&quot;2&quot;</code> covers two columns, <code>rowspan=&quot;2&quot;</code> covers two rows, and <code>&lt;br&gt;</code> adds a line break inside a cell. Use HTML markup inside the table, such as <code>&lt;code&gt;</code> for code and <code>&lt;strong&gt;</code> for bold. Preview in the renderer where you plan to publish.</p>
-<p><strong>Copy this HTML into your Markdown file</strong></p>
+<h3 id="group-two-columns-under-one-heading">Group two columns under one heading</h3>
+<p><strong>What you’ll see</strong></p>
+<table>
+  <caption>Exports by environment</caption>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Environment</th>
+      <th colspan="2" scope="colgroup">Export formats</th>
+    </tr>
+    <tr>
+      <th scope="col">Default</th>
+      <th scope="col">Optional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Production</th>
+      <td><code>json</code></td>
+      <td><code>csv</code><br>Requires export access</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Export formats</strong> spans two columns, <strong>Environment</strong> spans both header rows, and <strong>Requires export access</strong> appears on a second line in the same cell as <code>csv</code>.</p>
+<p><strong>What to type</strong></p>
 <div class="snippet"><pre><code class="language-html">&lt;table&gt;
   &lt;caption&gt;Exports by environment&lt;/caption&gt;
   &lt;thead&gt;
@@ -86,27 +152,7 @@
 &lt;/table&gt;
 </code></pre>
 </div>
-<p><strong>Rendered table</strong></p>
-<table>
-  <caption>Exports by environment</caption>
-  <thead>
-    <tr>
-      <th rowspan="2" scope="col">Environment</th>
-      <th colspan="2" scope="colgroup">Export formats</th>
-    </tr>
-    <tr>
-      <th scope="col">Default</th>
-      <th scope="col">Optional</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Production</th>
-      <td><code>json</code></td>
-      <td><code>csv</code><br>Requires export access</td>
-    </tr>
-  </tbody>
-</table>
+<p>Use HTML for grouped headers, merged cells, and captions when your Markdown renderer allows it. <code>colspan=&quot;2&quot;</code> covers two columns, <code>rowspan=&quot;2&quot;</code> covers two rows, and <code>&lt;br&gt;</code> adds a line break inside a cell. Preview the result where you plan to publish.</p>
 <h3 id="troubleshoot-a-broken-table">Troubleshoot a broken table</h3>
 <table>
 <thead>

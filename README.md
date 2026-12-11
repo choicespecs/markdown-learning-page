@@ -40,11 +40,39 @@ Start each list item on its own line. For an image stored in your repo, the path
 
 ## Markdown tables
 
-Use a table when readers need to compare the same details across several rows. This example combines a text column, a centered status column, right-aligned numbers, inline code, and a literal pipe.
+### Start with two columns
 
-### Build and align a table
+**What you’ll see**
 
-**Copy this Markdown**
+| Fruit | Color |
+| --- | --- |
+| Apple | Red |
+| Banana | Yellow |
+
+**What to type**
+
+```markdown
+| Fruit | Color |
+| --- | --- |
+| Apple | Red |
+| Banana | Yellow |
+```
+
+The first line becomes the bold header. The line of dashes tells Markdown that a table starts here. Each line after that becomes a row, and the pipes separate the cells. Leave a blank line before the table when it follows a paragraph.
+
+### Align text and numbers
+
+**What you’ll see**
+
+| Option | Status | Limit | Example |
+| :--- | :---: | ---: | :--- |
+| `--limit` | Optional | 25 | `list --limit 25` |
+| `--format` | Required | — | `json\|csv` |
+| `--verbose` | Optional | — | **Off** by default |
+
+The status values are centered, the numbers in **Limit** line up on the right, and `json|csv` fits in one cell.
+
+**What to type**
 
 ```markdown
 | Option | Status | Limit | Example |
@@ -54,26 +82,44 @@ Use a table when readers need to compare the same details across several rows. T
 | `--verbose` | Optional | — | **Off** by default |
 ```
 
-**Rendered table**
+| Separator | What it does |
+| --- | --- |
+| `:---` | Aligns text to the left |
+| `:---:` | Centers text |
+| `---:` | Aligns numbers or text to the right |
 
-| Option | Status | Limit | Example |
-| :--- | :---: | ---: | :--- |
-| `--limit` | Optional | 25 | `list --limit 25` |
-| `--format` | Required | — | `json\|csv` |
-| `--verbose` | Optional | — | **Off** by default |
-
-1. Leave a blank line before the table. Put the column names on the first row.
-2. Add one separator cell per heading. Use `:---` to align left, `:---:` to center, and `---:` to align right.
-3. Write each data row on one source line. Keep one cell per heading and use `| |` if you need an empty cell.
-4. Escape a literal pipe as `\|`, even inside backticks. Keep the backslash when copying the source. Bold, links, and inline code can all go in a cell.
+Keep one separator and one data cell per heading. Use `| |` for an empty cell and `\|` for a literal pipe, even inside backticks. You can also use bold, links, and inline code in cells.
 
 [GitHub’s table formatting reference](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables)
 
-### Add grouped headers and line breaks
+### Group two columns under one heading
 
-Markdown pipe tables have a single header row. For grouped headers, merged cells, or a caption, use an HTML table in a renderer that allows HTML. `colspan="2"` covers two columns, `rowspan="2"` covers two rows, and `<br>` adds a line break inside a cell. Use HTML markup inside the table, such as `<code>` for code and `<strong>` for bold. Preview in the renderer where you plan to publish.
+**What you’ll see**
 
-**Copy this HTML into your Markdown file**
+<table>
+  <caption>Exports by environment</caption>
+  <thead>
+    <tr>
+      <th rowspan="2" scope="col">Environment</th>
+      <th colspan="2" scope="colgroup">Export formats</th>
+    </tr>
+    <tr>
+      <th scope="col">Default</th>
+      <th scope="col">Optional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Production</th>
+      <td><code>json</code></td>
+      <td><code>csv</code><br>Requires export access</td>
+    </tr>
+  </tbody>
+</table>
+
+**Export formats** spans two columns, **Environment** spans both header rows, and **Requires export access** appears on a second line in the same cell as `csv`.
+
+**What to type**
 
 ```html
 <table>
@@ -98,28 +144,7 @@ Markdown pipe tables have a single header row. For grouped headers, merged cells
 </table>
 ```
 
-**Rendered table**
-
-<table>
-  <caption>Exports by environment</caption>
-  <thead>
-    <tr>
-      <th rowspan="2" scope="col">Environment</th>
-      <th colspan="2" scope="colgroup">Export formats</th>
-    </tr>
-    <tr>
-      <th scope="col">Default</th>
-      <th scope="col">Optional</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Production</th>
-      <td><code>json</code></td>
-      <td><code>csv</code><br>Requires export access</td>
-    </tr>
-  </tbody>
-</table>
+Use HTML for grouped headers, merged cells, and captions when your Markdown renderer allows it. `colspan="2"` covers two columns, `rowspan="2"` covers two rows, and `<br>` adds a line break inside a cell. Preview the result where you plan to publish.
 
 ### Troubleshoot a broken table
 
