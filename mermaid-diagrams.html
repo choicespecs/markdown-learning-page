@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Markdown, document functions, and draw Mermaid diagrams with copyable examples.">
+  <title>Mermaid diagrams | Markdown from scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <main>
+
+    <nav class="chapter-home" aria-label="Guide"><a href="./">← All chapters</a></nav>
+    <h1>Mermaid diagrams</h1>
+<p>Mermaid turns text into diagrams. GitHub renders Mermaid in Markdown files when you use a fenced block labeled <code>mermaid</code>. For GitHub Pages or a local editor, the site or preview needs its own Mermaid renderer. This site includes one.</p>
+<h3 id="flowchart-for-steps-and-decisions">Flowchart for steps and decisions</h3>
+<p>Use a flowchart when one step leads to another or a decision splits into paths.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+flowchart TD
+    A[Open a Markdown file] --&gt; B{Does the preview look right?}
+    B --&gt;|Yes| C[Share the guide]
+    B --&gt;|No| D[Fix the formatting]
+    D --&gt; B
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">flowchart TD
+    A[Open a Markdown file] --&gt; B{Does the preview look right?}
+    B --&gt;|Yes| C[Share the guide]
+    B --&gt;|No| D[Fix the formatting]
+    D --&gt; B
+</pre>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flowchart TD</code></td>
+<td>Lay out the diagram from top to bottom. Use <code>LR</code> for left to right.</td>
+</tr>
+<tr>
+<td><code>A[Open a Markdown file]</code></td>
+<td>Create a box with ID <code>A</code> and a visible label.</td>
+</tr>
+<tr>
+<td><code>B{Does the preview look right?}</code></td>
+<td>Create a decision diamond with ID <code>B</code>.</td>
+</tr>
+<tr>
+<td><code>A --&gt; B</code></td>
+<td>Draw an arrow from <code>A</code> to <code>B</code>.</td>
+</tr>
+<tr>
+<td><code>B --&gt;|Yes| C</code></td>
+<td>Add a label to the arrow.</td>
+</tr>
+<tr>
+<td><code>D --&gt; B</code></td>
+<td>Reuse the existing node <code>B</code> to form a loop.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequence-diagram-for-calls-and-responses">Sequence diagram for calls and responses</h3>
+<p>Use a sequence diagram when the order of messages between people, functions, or services matters. Read it from top to bottom.</p>
+<p><strong>Copy this Markdown</strong></p>
+<div class="snippet"><pre><code class="language-markdown">```mermaid
+sequenceDiagram
+    participant App
+    participant API
+    App-&gt;&gt;API: Request profile
+    API--&gt;&gt;App: Return profile
+```
+</code></pre>
+</div>
+<p><strong>Rendered diagram</strong></p>
+<pre class="mermaid">sequenceDiagram
+    participant App
+    participant API
+    App-&gt;&gt;API: Request profile
+    API--&gt;&gt;App: Return profile
+</pre>
+<p><code>participant</code> names a column. <code>-&gt;&gt;</code> draws a solid message arrow. <code>--&gt;&gt;</code> draws a dashed arrow, which this example uses for the response.</p>
+<h3 id="when-the-preview-looks-wrong">When the preview looks wrong</h3>
+<ul>
+<li><strong>You see ordinary text or a code block.</strong> Check that the opening fence says <code>mermaid</code> and that your preview supports Mermaid.</li>
+<li><strong>Mermaid reports a syntax error.</strong> Start with <code>flowchart TD</code> and <code>A[Start] --&gt; B[Finish]</code> on separate lines. Add your nodes and arrows back one line at a time.</li>
+<li><strong>A label contains punctuation and fails to parse.</strong> Try quoting the label, as in <code>A[&quot;Read README.md (first draft)&quot;]</code>.</li>
+<li><strong>You want to show the literal backticks.</strong> Wrap the example in a fence with four backticks so it can contain a three-backtick fence.</li>
+</ul>
+
+
+    <nav class="chapter-navigation" aria-label="Adjacent chapters">
+      <a rel="prev" href="code-and-functions.html">← Code and functions</a>
+      <a rel="next" href="complex-mermaid-graphs.html">Building complex Mermaid graphs →</a>
+    </nav>
+  </main>
+  <footer><a href="https://github.com/choicespecs/markdown-learning-page">View the Markdown source on GitHub</a></footer>
+</body>
+</html>

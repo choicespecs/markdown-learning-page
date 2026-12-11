@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Markdown, document functions, and draw Mermaid diagrams with copyable examples.">
+  <title>Markdown basics | Markdown from scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <main>
+
+    <nav class="chapter-home" aria-label="Guide"><a href="./">← All chapters</a></nav>
+    <h1>Markdown basics</h1>
+<p>Markdown is plain text with a few formatting cues. Start with one <code>#</code> heading for the page title, then use <code>##</code> for sections and <code>###</code> for subsections. Put a space after the <code>#</code> and leave a blank line between paragraphs.</p>
+<div class="snippet"><pre><code class="language-markdown"># Recipe app
+
+## Getting started
+
+Save your **favorite recipes** in one place.
+
+- Add a recipe.
+- Search by ingredient.
+
+[See the demo](https://example.com)
+</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Type</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bold</td>
+<td><code>**important**</code></td>
+<td><strong>important</strong></td>
+</tr>
+<tr>
+<td>Italic</td>
+<td><code>*optional*</code></td>
+<td><em>optional</em></td>
+</tr>
+<tr>
+<td>Inline code</td>
+<td><code>`config.json`</code></td>
+<td><code>config.json</code></td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code>[GitHub](https://github.com)</code></td>
+<td><a href="https://github.com">GitHub</a></td>
+</tr>
+<tr>
+<td>Bullet</td>
+<td><code>- First step</code></td>
+<td>A bulleted item</td>
+</tr>
+<tr>
+<td>Numbered list</td>
+<td><code>1. First step</code></td>
+<td>A numbered item</td>
+</tr>
+<tr>
+<td>Image</td>
+<td><code>![Settings screen](images/settings.png)</code></td>
+<td>An image with alt text</td>
+</tr>
+<tr>
+<td>GitHub checklist</td>
+<td><code>- [ ] Add tests</code></td>
+<td>An unchecked task</td>
+</tr>
+</tbody>
+</table>
+<p>Start each list item on its own line. For an image stored in your repo, the path is relative to the Markdown file. Describe what the image shows in the square brackets.</p>
+
+
+    <nav class="chapter-navigation" aria-label="Adjacent chapters">
+      <a href="./">← All chapters</a>
+      <a rel="next" href="code-and-functions.html">Code and functions →</a>
+    </nav>
+  </main>
+  <footer><a href="https://github.com/choicespecs/markdown-learning-page">View the Markdown source on GitHub</a></footer>
+</body>
+</html>

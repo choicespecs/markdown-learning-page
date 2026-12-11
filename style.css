@@ -44,3 +44,17 @@ summary { cursor: pointer; font-weight: 650; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 th, td { text-align: left; padding: .55rem .65rem; border: 1px solid #d9ddd6; }
 th { background: #eaece5; }
+.chapter-list { list-style: none; padding: 0; margin: 2rem 0 0; }
+.chapter-list li { border-top: 1px solid #d9ddd6; padding: .75rem 0; }
+.chapter-list a { font-weight: 650; }
+.chapter-list p { margin: .2rem 0 0; }
+.chapter-home { margin-bottom: 1.1rem; }
+.chapter-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  border-top: 1px solid #d9ddd6;
+  margin-top: 2rem;
+  padding-top: .9rem;
+}

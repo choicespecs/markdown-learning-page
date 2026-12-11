@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Markdown, document functions, and draw Mermaid diagrams with copyable examples.">
+  <title>Practice | Markdown from scratch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <main>
+
+    <nav class="chapter-home" aria-label="Guide"><a href="./">← All chapters</a></nav>
+    <h1>Practice</h1>
+<p>Create a mini README for a function named <code>double(number)</code>.</p>
+<ol>
+<li>Add a title and a sentence about what the function does.</li>
+<li>Show the function in a <code>python</code> code block.</li>
+<li>Document its input and return value, then show what <code>double(4)</code> returns.</li>
+<li>Draw a flowchart from input to calculation to result.</li>
+</ol>
+<details>
+<summary>See one solution</summary>
+<div class="snippet"><pre><code class="language-markdown"># Double a number
+
+`double(number)` multiplies a number by two.
+
+```python
+def double(number):
+    return number * 2
+
+double(4)  # 8
+```
+
+**Input** An integer or floating-point number.
+
+**Returns** The input multiplied by two.
+
+```mermaid
+flowchart LR
+    A[Number] --&gt; B[Multiply by two] --&gt; C[Result]
+```
+</code></pre>
+</div>
+</details>
+
+
+    <nav class="chapter-navigation" aria-label="Adjacent chapters">
+      <a rel="prev" href="complex-mermaid-graphs.html">← Building complex Mermaid graphs</a>
+      <a rel="next" href="references.html">References →</a>
+    </nav>
+  </main>
+  <footer><a href="https://github.com/choicespecs/markdown-learning-page">View the Markdown source on GitHub</a></footer>
+</body>
+</html>
